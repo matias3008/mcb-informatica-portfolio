@@ -1,35 +1,36 @@
-# MCB Informática — Portfolio técnico
+# MCB Informática — Portfolio técnico (Etapa 2)
 
-Portfolio web estático basado en la memoria, la presentación y los archivos de código incluidos en el ZIP del proyecto ASIR (curso 2023/2025).
+Portfolio estático del Proyecto de Fin de Ciclo ASIR (2023/2025), elaborado a partir de la memoria, la presentación y los archivos de código proporcionados.
 
-## Abrir en local
+## Publicación
+GitHub Pages se configura en **Settings → Pages → Deploy from a branch → main → /(root)**.
 
-Abrir `index.html` en cualquier navegador actualizado. La web no necesita PHP, MySQL ni servidor para visualizar el portfolio.
+## Estructura
+- `index.html`: portfolio y navegación por secciones.
+- `styles.css`: diseño responsive y galería.
+- `script.js`: menú móvil.
+- `assets/arquitectura-red.svg`: diagrama vectorial reconstruido a partir de la tabla de direccionamiento.
+- `assets/evidencias/`: capturas extraídas de la memoria PDF.
 
-## Publicar en GitHub Pages
+## Evidencias incorporadas
+- Configuración de máquinas VirtualBox (pfSense, Ubuntu Server y Windows Server).
+- Reglas LAN, DMZ y WAN de pfSense, y redirección NAT.
+- Diagnóstico DNS en pfSense y consulta `nslookup` desde Windows 10.
+- Consola de directivas de grupo y unión de Ubuntu al dominio con `realm`.
+- Grupo de almacenamiento y volumen espejo.
+- Página pública, login y listado de productos de la intranet.
 
-1. Crear un repositorio nuevo en GitHub.
-2. Subir el contenido de esta carpeta a la raíz del repositorio.
-3. Entrar en **Settings → Pages**.
-4. Seleccionar **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-5. Guardar y utilizar la URL que genere GitHub Pages.
+Las capturas son originales de la memoria final entregada. Se han convertido a WebP y optimizado para carga web, sin modificar la información que muestran.
 
-## Contenido
+## Hallazgos a verificar antes de reproducir o desplegar el laboratorio
+1. La tabla de direccionamiento asigna Ubuntu Server `10.0.1.10` y Windows Server `10.0.2.10`; otros anexos muestran el DNS de dominio en `10.0.1.2`, NAT hacia `10.0.2.2` y pantallas web con `10.0.0.2`.
+2. El XML/captura de reglas incluye permiso DMZ → LAN, mientras que la sección de verificación de la memoria afirma que el acceso desde DMZ a LAN estaba bloqueado.
+3. La memoria menciona Windows Server 2022 en el resumen y Windows Server 2012/2012 R2 en requisitos, implementación y anexos.
 
-- `index.html`: página del portfolio y navegación por secciones.
-- `styles.css`: diseño responsive.
-- `script.js`: menú de navegación móvil.
-- `assets/logo.png`: logotipo original facilitado en el proyecto.
-- `assets/fondo-original.png`: recurso gráfico original conservado como material de referencia.
+Estos conflictos se han señalado expresamente. No se ha inventado una configuración definitiva. Las direcciones mostradas en el diagrama corresponden a la tabla de diseño de la memoria.
 
-## Criterios de fidelidad y publicación
-
-- El portfolio resume lo que afirma la memoria; las pruebas se identifican como documentadas en la memoria, no como verificaciones nuevas.
-- El direccionamiento se representa a nivel de subred. En la tabla de diseño y en apartados de verificación aparecen direcciones individuales diferentes, por lo que deben cotejarse antes de fijarlas como definitivas.
-- La versión de Windows Server tampoco es uniforme en la documentación: el resumen indica 2022 y otros apartados / anexos indican 2012 o 2012 R2.
-- No se incluyen los ficheros originales de configuración, scripts ni volcados SQL en el portfolio público. Algunos contienen parámetros de conexión, cuentas o datos internos que deben revisarse antes de publicarse.
-- La página no despliega la intranet ni reproduce el laboratorio: es la presentación documental del proyecto. Las máquinas virtuales no se recibieron en esta entrega.
-
-## Material fuente
-
-El contenido se elaboró a partir de `PFC-David Acosta y Flavia Bernachea.pdf`, la presentación PowerPoint y los recursos de imagen del ZIP original. Los archivos fuente completos deben conservarse en un repositorio privado hasta terminar su revisión y saneamiento.
+## Seguridad y alcance
+- No se incluyen credenciales, ficheros de conexión, volcados SQL completos ni configuraciones completas del firewall.
+- Los ejemplos de código son extractos seleccionados y adaptados; el ejemplo de promoción de AD utiliza entrada segura para la contraseña DSRM en lugar del marcador fijo del script original.
+- La galería representa documentación histórica del proyecto, no una prueba repetida ahora. Las máquinas virtuales todavía no están disponibles.
+- GitHub Pages sirve este portfolio estático; no ejecuta la intranet PHP/MySQL ni las máquinas virtuales.

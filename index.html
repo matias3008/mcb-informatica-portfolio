@@ -10,10 +10,10 @@
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#inicio" aria-label="MCB Informática, inicio"><img src="assets/logo.png" alt="Logotipo MCB Informática"><span>MCB INFORMÁTICA<small>PROYECTO ASIR · 2023—2025</small></span></a>
+  <a class="brand" href="#inicio" aria-label="MCB Informática, inicio"><img src="assets/logo.webp" alt="Logotipo MCB Informática"><span>MCB INFORMÁTICA<small>PROYECTO ASIR · 2023—2025</small></span></a>
   <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <nav id="main-nav" aria-label="Navegación principal">
-    <a href="#proyecto">Proyecto</a><a href="#arquitectura">Red</a><a href="#seguridad">Seguridad</a><a href="#sistemas">Sistemas</a><a href="#web">Web</a><a href="#pruebas">Pruebas</a><a href="#conclusiones">Conclusiones</a>
+    <a href="#proyecto">Proyecto</a><a href="#arquitectura">Red</a><a href="#evidencias">Evidencias</a><a href="#seguridad">Seguridad</a><a href="#sistemas">Sistemas</a><a href="#codigo">Código</a><a href="#web">Web</a><a href="#pruebas">Pruebas</a><a href="#conclusiones">Conclusiones</a>
   </nav>
 </header>
 <main>
@@ -45,16 +45,28 @@
 
 <section class="section dark-section" id="arquitectura">
   <div class="section-heading"><p class="eyebrow">02 / DISEÑO DE RED</p><h2>Arquitectura segmentada</h2><p>La infraestructura se divide en tres zonas. pfSense controla el tráfico entre la red exterior, los equipos internos y los servicios publicados.</p></div>
-  <div class="network-diagram">
-    <div class="zone wan"><small>ZONA EXTERIOR</small><strong>WAN</strong><span>Conectividad a Internet</span></div><div class="connector"></div>
-    <div class="firewall"><small>GATEWAY DE SEGURIDAD</small><strong>pfSense</strong><span>Firewall · NAT · DHCP · Reglas de acceso</span></div>
-    <div class="connector"></div><div class="zone-columns">
-      <div class="zone dmz"><small>ZONA DESMILITARIZADA</small><strong>DMZ</strong><code>10.0.1.0/24</code><div class="device"><b>Ubuntu Server</b><span>Apache · PHP · MySQL · phpMyAdmin</span></div><div class="device"><b>Ubuntu Desktop</b><span>Cliente Linux unido al dominio</span></div></div>
-      <div class="zone lan"><small>RED INTERNA</small><strong>LAN</strong><code>10.0.2.0/24</code><div class="device"><b>Windows Server</b><span>Active Directory · DNS · GPO · almacenamiento</span></div><div class="device"><b>Windows 10</b><span>Cliente de oficina</span></div></div>
-    </div>
-    <p class="diagram-caption">Esquema basado en la arquitectura general y la tabla de direccionamiento del capítulo de diseño de la memoria.</p>
+  <figure class="architecture-figure">
+    <a href="assets/arquitectura-red.svg" target="_blank" rel="noopener"><img src="assets/arquitectura-red.svg" alt="Diagrama técnico de la red MCB Informática: WAN conectada a pfSense, que separa DMZ y LAN, con los servidores y clientes documentados."></a>
+    <figcaption>Diagrama reconstruido para el portfolio a partir de la tabla de direccionamiento del capítulo de diseño de la memoria. Las IP se etiquetan como valores documentales, pendientes de contrastar con los anexos.</figcaption>
+  </figure>
+  <div class="address-table-wrap">
+    <h3>Direccionamiento según la tabla de diseño</h3>
+    <table class="address-table"><thead><tr><th>Zona / equipo</th><th>Dirección indicada</th><th>Función documentada</th></tr></thead><tbody>
+      <tr><td>pfSense · DMZ</td><td><code>10.0.1.1</code></td><td>Gateway DMZ</td></tr>
+      <tr><td>Ubuntu Server</td><td><code>10.0.1.10</code></td><td>Apache, PHP, MySQL y phpMyAdmin</td></tr>
+      <tr><td>Ubuntu Desktop</td><td><code>10.0.1.20</code></td><td>Cliente Linux unido al dominio</td></tr>
+      <tr><td>pfSense · LAN</td><td><code>10.0.2.1</code></td><td>Gateway LAN</td></tr>
+      <tr><td>Windows Server</td><td><code>10.0.2.10</code></td><td>Controlador de dominio, GPO y DFS</td></tr>
+      <tr><td>Windows 10</td><td><code>10.0.2.20</code></td><td>Cliente de oficina</td></tr>
+    </tbody></table>
   </div>
-  <div class="info-callout"><b>Nota de revisión documental:</b> en apartados posteriores de la memoria aparecen direcciones distintas para el controlador de dominio y el servidor web. Por eso este portfolio muestra las subredes de diseño y los roles, pero no presenta como definitivas las IP individuales. Conviene contrastarlas con la configuración del laboratorio antes de reconstruirlo.</div>
+  <div class="policy-panel">
+    <h3>Política reflejada en el anexo de reglas</h3>
+    <div class="policy-grid"><div><b>LAN → DMZ</b><span>Permitido</span></div><div><b>LAN → Internet</b><span>Permitido</span></div><div><b>DMZ → Internet</b><span>Permitido</span></div><div><b>DMZ → LAN</b><span class="flag-warning">Permitido en XML/captura</span></div><div><b>Internet → DMZ</b><span>HTTP 80 / HTTPS 443</span></div></div>
+    <div class="warning-callout"><b>Inconsistencia que requiere revisión:</b> el XML de pfSense y la captura de reglas DMZ muestran una regla que permite tráfico DMZ → LAN. Sin embargo, la sección de verificación de la memoria afirma que el acceso DMZ → LAN (incluidos CIFS/RDP) fue bloqueado. No damos por confirmado el aislamiento hasta repetir esta prueba en las máquinas virtuales.</div>
+  </div>
+  <div class="info-callout"><b>Diagrama original y direccionamiento:</b> el diagrama lógico original del capítulo de diseño muestra las etiquetas LAN y DMZ intercambiadas respecto de la tabla de direccionamiento. El esquema nuevo de este portfolio prioriza la tabla porque es la que asigna explícitamente las interfaces y dispositivos. La diferencia se mantiene visible para no presentar una topología no verificada como definitiva.</div>
+  <div class="info-callout"><b>Inconsistencias de direccionamiento:</b> la tabla de diseño indica Ubuntu Server en <code>10.0.1.10</code> y Windows Server en <code>10.0.2.10</code>. En cambio, el texto del anexo de NAT menciona <code>10.0.1.10</code>, mientras que el XML y la captura de pfSense redirigen HTTP/HTTPS a <code>10.0.2.2</code>. Las capturas DNS muestran <code>mcb.local</code> resolviendo a <code>10.0.1.2</code> y las pantallas web usan <code>10.0.2.2</code>. Estas referencias se conservan como hallazgos del material original y deben reconciliarse antes de reproducir el laboratorio.</div>
   <div class="three-cards"><article><span>01</span><h3>WAN</h3><p>Interfaz exterior con salida a Internet mediante el adaptador puente de VirtualBox.</p></article><article><span>02</span><h3>DMZ · 10.0.1.0/24</h3><p>Zona aislada para el servidor web y los servicios que deben ofrecerse hacia el exterior.</p></article><article><span>03</span><h3>LAN · 10.0.2.0/24</h3><p>Red interna para los equipos de trabajo y los servicios corporativos.</p></article></div>
 </section>
 
@@ -66,6 +78,7 @@
     <article><div class="feature-icon">▣</div><h3>Políticas de grupo</h3><p>Las GPO permiten administrar restricciones desde el controlador de dominio y mantener criterios comunes en los clientes Windows.</p><ul><li>Bloqueo del Panel de control.</li><li>Desactivación de CMD.</li><li>Bloqueo de dispositivos USB.</li><li>Mensaje de bienvenida al iniciar sesión.</li></ul></article>
     <article><div class="feature-icon">⌁</div><h3>Control de acceso web</h3><p>La intranet incorpora autenticación mediante sesión y funciones de gestión de productos. La memoria la plantea como un servicio reservado a la LAN.</p><ul><li>Inicio y cierre de sesión.</li><li>Consulta y búsqueda de productos.</li><li>Alta de nuevos productos.</li></ul></article>
   </div>
+  <div class="warning-callout"><b>Hallazgo de seguridad:</b> la configuración incluida permite, según la regla mostrada, tráfico desde la subred DMZ hacia la LAN. Para un despliegue real convendría revisar esa regla y limitar el acceso a excepciones estrictamente necesarias, con una política de denegación por defecto entre zonas. Esto es una recomendación de mejora, no una afirmación de que el proyecto original la haya aplicado.</div>
 </section>
 
 <section class="section soft-section" id="sistemas">
@@ -76,15 +89,88 @@
   <div class="info-callout"><b>Versión de Windows Server:</b> la memoria no es uniforme en este punto. El resumen menciona Windows Server 2022, mientras que los requisitos, la implementación y los anexos hacen referencia a Windows Server 2012 / 2012 R2. Se deja señalado para verificarlo con la máquina virtual o las evidencias originales.</div>
 </section>
 
+<section class="section soft-section code-section" id="codigo">
+  <div class="section-heading"><p class="eyebrow">05 / EXTRACTOS TÉCNICOS</p><h2>Configuraciones y automatización</h2><p>Fragmentos seleccionados de los scripts entregados. Se muestran como referencia documental y no como instrucciones para aplicar sin adaptación.</p></div>
+  <div class="code-grid">
+    <article class="code-card"><div class="code-card-head"><span>POWERSHELL</span><b>Active Directory</b></div><pre><code>Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+Import-Module ADDSDeployment
+
+# La contraseña DSRM se solicita de forma segura.
+$dsrmPassword = Read-Host "Contraseña DSRM" -AsSecureString
+
+Install-ADDSForest `
+  -DomainName "MCB.LOCAL" `
+  -DomainNetbiosName "MCB" `
+  -SafeModeAdministratorPassword $dsrmPassword `
+  -InstallDNS:$true `
+  -Force:$true</code></pre><p>Extracto adaptado del script de instalación incluido. El valor fijo de contraseña del original se ha sustituido por una entrada segura.</p></article>
+    <article class="code-card"><div class="code-card-head"><span>POWERSHELL</span><b>Directivas de grupo</b></div><pre><code>New-GPO -Name "Bloquear Panel Control" |
+  New-GPLink -Target "OU=Administracion,DC=MCB,DC=LOCAL"
+
+Set-GPRegistryValue `
+  -Name "Bloquear Panel Control" `
+  -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" `
+  -ValueName "NoControlPanel" `
+  -Type DWORD -Value 1</code></pre><p>Ejemplo tomado del script de GPO entregado para la OU de Administración.</p></article>
+    <article class="code-card"><div class="code-card-head"><span>BASH</span><b>Unión de Ubuntu al dominio</b></div><pre><code>sudo apt update
+sudo apt install realmd sssd sssd-tools \
+  samba-common packagekit chrony -y
+
+sudo realm join -U &lt;cuenta_autorizada&gt;@MCB.LOCAL MCB.LOCAL
+sudo systemctl restart sssd</code></pre><p>Comandos basados en el script original. Se reemplaza la cuenta concreta por un marcador.</p></article>
+    <article class="code-card"><div class="code-card-head"><span>SQL</span><b>Estructura de MySQL</b></div><pre><code>CREATE DATABASE mcb_informatica;
+USE mcb_informatica;
+
+CREATE TABLE productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100),
+  descripcion TEXT,
+  stock INT,
+  precio DECIMAL(10,2),
+  tipo VARCHAR(20)
+);</code></pre><p>Extracto del SQL incluido para el catálogo. No se publica la configuración de conexión ni datos de autenticación.</p></article>
+  </div>
+  <div class="warning-callout"><b>Importante:</b> los scripts son específicos del laboratorio y requieren comprobar versión del sistema, nombres de dominio, OU, direccionamiento y permisos antes de reutilizarlos. No se deben ejecutar en producción sin revisión.</div>
+</section>
+
 <section class="section" id="web">
-  <div class="section-heading"><p class="eyebrow">05 / DESARROLLO WEB</p><h2>Web pública e intranet</h2><p>Dos áreas diferenciadas: presentación corporativa para visitantes y herramientas de consulta y mantenimiento para el personal.</p></div>
-  <div class="web-layout"><div class="site-preview"><div class="browser-bar"><i></i><i></i><i></i><span>mcb-informatica / web pública</span></div><div class="preview-body"><img src="assets/logo.png" alt="Logotipo de MCB Informática"><h3>Soluciones informáticas integrales</h3><p>Hardware · Software · Soporte técnico</p><span class="preview-button">Conoce nuestros servicios</span></div></div>
+  <div class="section-heading"><p class="eyebrow">06 / DESARROLLO WEB</p><h2>Web pública e intranet</h2><p>Dos áreas diferenciadas: presentación corporativa para visitantes y herramientas de consulta y mantenimiento para el personal.</p></div>
+  <div class="web-layout"><div class="site-preview"><div class="browser-bar"><i></i><i></i><i></i><span>mcb-informatica / web pública</span></div><div class="preview-body"><img src="assets/logo.webp" alt="Logotipo de MCB Informática"><h3>Soluciones informáticas integrales</h3><p>Hardware · Software · Soporte técnico</p><span class="preview-button">Conoce nuestros servicios</span></div></div>
   <div class="web-details"><article><h3>Web pública</h3><p>Presenta la identidad de MCB Informática, su actividad comercial, catálogo general y servicios de soporte técnico.</p></article><article><h3>Intranet privada</h3><p>La aplicación PHP permite iniciar sesión, listar productos, buscar registros, consultar detalles y dar de alta nuevos productos.</p></article><article><h3>Base de datos MySQL</h3><p>La aplicación utiliza PHP para comunicarse con MySQL. Los archivos SQL y el código de la web forman parte del material original recibido.</p></article><div class="data-flow"><span>Navegador</span><b>→</b><span>PHP</span><b>→</b><span>MySQL</span></div></div></div>
   <div class="warning-callout"><b>Antes de publicar código:</b> el material original incluye ficheros de conexión y ejemplos de autenticación. No se incluyen en este portfolio ni se exponen credenciales. Para desplegar la aplicación original habría que revisar secretos, permisos, consultas SQL, gestión de sesiones y configuración de Apache.</div>
 </section>
 
+<section class="section evidence-section" id="evidencias">
+  <div class="section-heading"><p class="eyebrow">07 / EVIDENCIAS DEL LABORATORIO</p><h2>Capturas originales</h2><p>Imágenes extraídas de la memoria final del proyecto. Documentan pantallas del laboratorio original y se incluyen como evidencias históricas, no como una ejecución actual.</p></div>
+  <div class="evidence-group"><div class="evidence-group-heading"><h3>Virtualización y topología</h3><p>Configuración de máquinas en VirtualBox y esquema lógico original incluido en la memoria.</p></div><div class="evidence-grid">
+    <figure class="evidence-card"><a href="assets/evidencias/diagrama-original.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/diagrama-original.webp" alt="Diagrama lógico de red original incluido en la memoria"></a><figcaption><b>Diagrama lógico original</b><span>Memoria · Diseño de la solución · Subredes intercambiadas respecto de la tabla</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/virtualbox-pfsense.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-pfsense.webp" alt="Configuración de la máquina pfSense en VirtualBox con tres adaptadores de red"></a><figcaption><b>Máquina pfSense</b><span>VirtualBox · WAN puente, LAN y DMZ</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/virtualbox-ubuntu-server.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-ubuntu-server.webp" alt="Configuración de Ubuntu Server en VirtualBox"></a><figcaption><b>Ubuntu Server</b><span>VirtualBox · Conexión a la red DMZ</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/virtualbox-windows-server.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-windows-server.webp" alt="Configuración de Windows Server en VirtualBox con dos discos adicionales"></a><figcaption><b>Windows Server</b><span>VirtualBox · Dos discos adicionales documentados</span></figcaption></figure>
+  </div></div>
+  <div class="evidence-group"><div class="evidence-group-heading"><h3>pfSense, reglas y DNS</h3><p>Capturas del anexo de firewall/NAT y de las verificaciones DNS.</p></div><div class="evidence-grid">
+    <figure class="evidence-card"><a href="assets/evidencias/pfsense-lan.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-lan.webp" alt="Reglas de firewall configuradas para la interfaz LAN en pfSense"></a><figcaption><b>Reglas de LAN</b><span>Anexo D · Captura 1</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/pfsense-dmz.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-dmz.webp" alt="Reglas de firewall configuradas para la interfaz DMZ en pfSense"></a><figcaption><b>Reglas de DMZ</b><span>Anexo D · Captura 2 · Incluye regla DMZ → LAN</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/pfsense-wan.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-wan.webp" alt="Reglas WAN de pfSense para HTTP y HTTPS"></a><figcaption><b>Reglas de WAN</b><span>Anexo D · Captura 3 · HTTP / HTTPS</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/pfsense-nat.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-nat.webp" alt="Configuración de redirección de puertos HTTP y HTTPS en pfSense"></a><figcaption><b>Redirección NAT</b><span>Anexo D · Captura 4 · Destino documentado: 10.0.2.2</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/dns-pfsense.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/dns-pfsense.webp" alt="Diagnóstico de búsqueda DNS en pfSense para mcb.local"></a><figcaption><b>Diagnóstico DNS</b><span>Anexo C · Resultado visible: 10.0.1.2</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/dns-cliente.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/dns-cliente.webp" alt="Consulta nslookup mcb.local desde un cliente Windows 10"></a><figcaption><b>Resolución DNS desde Windows</b><span>Anexo de verificación · nslookup mcb.local → 10.0.1.2</span></figcaption></figure>
+  </div></div>
+  <div class="evidence-group"><div class="evidence-group-heading"><h3>Identidad, integración y almacenamiento</h3><p>Consola de directivas, unión del cliente Ubuntu al dominio y almacenamiento redundante.</p></div><div class="evidence-grid">
+    <figure class="evidence-card"><a href="assets/evidencias/gpo-active-directory.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/gpo-active-directory.webp" alt="Consola de administración de directivas de grupo con cuatro GPO vinculadas"></a><figcaption><b>Administración de GPO</b><span>Anexo F · Panel de control, CMD, bienvenida y USB</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/union-ubuntu-dominio.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/union-ubuntu-dominio.webp" alt="Comando realm join y verificación realm list para integrar Ubuntu en el dominio MCB.LOCAL"></a><figcaption><b>Integración Ubuntu + Active Directory</b><span>Anexo B · realm join y realm list</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/raid1-storage-spaces.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/raid1-storage-spaces.webp" alt="Windows Server Storage Spaces mostrando grupo MCB y volumen Mirror Z"></a><figcaption><b>Storage Spaces · RAID 1</b><span>Anexo F · Grupo MCB y volumen espejo Z:</span></figcaption></figure>
+  </div></div>
+  <div class="evidence-group"><div class="evidence-group-heading"><h3>Web pública e intranet</h3><p>Capturas del sitio corporativo y de las pantallas de gestión de productos.</p></div><div class="evidence-grid">
+    <figure class="evidence-card"><a href="assets/evidencias/web-publica.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/web-publica.webp" alt="Página pública de bienvenida de MCB Informática"></a><figcaption><b>Web pública</b><span>Anexo E · Página corporativa</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/intranet-login.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/intranet-login.webp" alt="Pantalla de inicio de sesión de MCB Intranet"></a><figcaption><b>Inicio de sesión</b><span>Anexo E · Login de la intranet</span></figcaption></figure>
+    <figure class="evidence-card"><a href="assets/evidencias/intranet-productos.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/intranet-productos.webp" alt="Listado de productos de la intranet MCB con búsqueda y botones de gestión"></a><figcaption><b>Gestión de productos</b><span>Anexo E · Búsqueda, listado y alta</span></figcaption></figure>
+  </div></div>
+  <div class="info-callout"><b>Procedencia:</b> las capturas se extrajeron de la memoria PDF entregada con el proyecto. Se han optimizado para web sin alterar su contenido. Los textos y las IP visibles forman parte de la documentación histórica y pueden reflejar valores que luego cambiaron o quedaron inconsistentes.</div>
+</section>
+
 <section class="section dark-section" id="pruebas">
-  <div class="section-heading"><p class="eyebrow">06 / VALIDACIÓN</p><h2>Pruebas documentadas</h2><p>La memoria recoge pruebas funcionales realizadas durante el laboratorio. Esta sección resume lo que el documento declara como validado en aquel entorno académico.</p></div>
+  <div class="section-heading"><p class="eyebrow">08 / VALIDACIÓN</p><h2>Pruebas documentadas</h2><p>La memoria recoge pruebas funcionales realizadas durante el laboratorio. Esta sección resume lo que el documento declara como validado en aquel entorno académico.</p></div>
   <div class="test-list">
     <article><span class="test-check">✓</span><div><h3>Autenticación en el dominio</h3><p>Inicio de sesión de cuentas de Administración, Facturación y TI desde clientes Windows 10 y Ubuntu Desktop.</p></div><small>MEMORIA</small></article>
     <article><span class="test-check">✓</span><div><h3>Aplicación de GPO</h3><p>Comprobación de las restricciones de Panel de control, CMD, USB y mensaje de inicio de sesión.</p></div><small>MEMORIA</small></article>
@@ -97,18 +183,18 @@
 </section>
 
 <section class="section" id="conclusiones">
-  <div class="section-heading"><p class="eyebrow">07 / RESULTADOS</p><h2>Competencias aplicadas</h2><p>El proyecto reúne tareas habituales de administración de sistemas en una infraestructura integrada.</p></div>
+  <div class="section-heading"><p class="eyebrow">09 / RESULTADOS</p><h2>Competencias aplicadas</h2><p>El proyecto reúne tareas habituales de administración de sistemas en una infraestructura integrada.</p></div>
   <div class="results-grid"><article><span>01</span><h3>Redes</h3><p>Direccionamiento IPv4, segmentación, gateways, NAT y reglas de firewall.</p></article><article><span>02</span><h3>Entorno Windows</h3><p>Dominio, usuarios, OU, directivas de grupo y recursos compartidos.</p></article><article><span>03</span><h3>Entorno Linux</h3><p>Servicios web, bases de datos, integración de dominio y automatización con shell.</p></article><article><span>04</span><h3>Integración web</h3><p>Aplicación PHP conectada a MySQL y separación de áreas públicas y privadas.</p></article></div>
   <div class="budget-panel"><div><small>PRESUPUESTO ESTIMADO EN LA MEMORIA</small><strong>4.950 €</strong><p>Estimación académica total, incluyendo implementación inicial y mejoras futuras.</p></div><div class="budget-breakdown"><div><span>Implementación inicial</span><b>3.250 €</b><i style="--amount:65.7%"></i></div><div><span>Mejoras futuras</span><b>1.700 €</b><i style="--amount:34.3%"></i></div></div></div>
 </section>
 
 <section class="section soft-section" id="mejoras">
-  <div class="section-heading"><p class="eyebrow">08 / EVOLUCIÓN</p><h2>Posibles ampliaciones</h2><p>La memoria plantea una serie de mejoras para evolucionar la infraestructura inicial.</p></div>
+  <div class="section-heading"><p class="eyebrow">10 / EVOLUCIÓN</p><h2>Posibles ampliaciones</h2><p>La memoria plantea una serie de mejoras para evolucionar la infraestructura inicial.</p></div>
   <div class="improvement-grid"><article><span>01</span><h3>VPN</h3><p>Acceso remoto cifrado para personal autorizado.</p></article><article><span>02</span><h3>Copias automatizadas</h3><p>Backups programados, verificados y con pruebas de recuperación.</p></article><article><span>03</span><h3>Alta disponibilidad</h3><p>Más redundancia para reducir interrupciones de servicios.</p></article><article><span>04</span><h3>Correo corporativo</h3><p>Incorporar un servicio de correo con controles de seguridad.</p></article></div>
 </section>
 
 <section class="closing"><p class="eyebrow">MCB INFORMÁTICA · PROYECTO ASIR</p><h2>Del diseño<br>a la implementación.</h2><p>Un proyecto académico de integración de redes, sistemas, seguridad y servicios web.</p><a class="button primary" href="#inicio">Volver al inicio ↑</a><div class="credits">Proyecto de Fin de Ciclo · David Acosta y Flavia Bernachea · I.E.S. Juan de la Cierva · Curso 2023/2025</div></section>
 </main>
-<footer><strong>MCB INFORMÁTICA</strong><span>Portfolio técnico · Versión inicial</span></footer>
+<footer><strong>MCB INFORMÁTICA</strong><span>Portfolio técnico · Etapa 2</span></footer>
 <script src="script.js"></script>
 </body></html>
