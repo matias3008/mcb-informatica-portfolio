@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio técnico del proyecto MCB Informática: red segmentada, pfSense, Active Directory, Ubuntu Server, servicios web y almacenamiento redundante.">
+  <meta name="theme-color" content="#0b1420">
+  <title>MCB Informática | Proyecto ASIR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="MCB Informática, inicio"><img src="assets/logo.png" alt="Logotipo MCB Informática"><span>MCB INFORMÁTICA<small>PROYECTO ASIR · 2023—2025</small></span></a>
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav id="main-nav" aria-label="Navegación principal">
+    <a href="#proyecto">Proyecto</a><a href="#arquitectura">Red</a><a href="#seguridad">Seguridad</a><a href="#sistemas">Sistemas</a><a href="#web">Web</a><a href="#pruebas">Pruebas</a><a href="#conclusiones">Conclusiones</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">PROYECTO DE FIN DE CICLO · ADMINISTRACIÓN DE SISTEMAS INFORMÁTICOS EN RED</p>
+      <h1>Diseño de una<br><em>infraestructura</em><br>segura e integrada.</h1>
+      <p class="hero-lead">Implementación de una solución de red para MCB Informática, combinando segmentación de seguridad, autenticación centralizada, servicios web y almacenamiento redundante.</p>
+      <div class="hero-actions"><a class="button primary" href="#arquitectura">Explorar arquitectura <span>↘</span></a><a class="button secondary" href="#pruebas">Ver pruebas</a></div>
+      <div class="hero-meta"><span>I.E.S. Juan de la Cierva</span><span>David Acosta · Flavia Bernachea</span><span>Curso 2023 / 2025</span></div>
+    </div>
+    <div class="hero-visual" aria-label="Esquema abstracto de infraestructura informática">
+      <div class="glow"></div><div class="console">
+        <div class="console-bar"><i></i><i></i><i></i><span>mcb-infra / status</span></div>
+        <div class="console-content"><p class="muted">$ systemctl overview</p><p><b>●</b> pfSense <span>FIREWALL</span></p><p><b>●</b> Active Directory <span>mcb.local</span></p><p><b>●</b> Apache + PHP <span>WEB</span></p><p><b>●</b> MySQL <span>DATABASE</span></p><hr><p class="muted">$ network zones</p><p class="ok">WAN · LAN · DMZ</p><p class="cursor">_</p></div>
+      </div><div class="visual-tag">LABORATORIO VIRTUALIZADO · VIRTUALBOX</div>
+    </div>
+  </div>
+  <div class="metrics"><div><strong>3</strong><span>zonas de red</span></div><div><strong>2</strong><span>plataformas principales</span></div><div><strong>1</strong><span>dominio corporativo</span></div><div><strong>RAID 1</strong><span>almacenamiento espejo</span></div></div>
+</section>
+
+<section class="section" id="proyecto">
+  <div class="section-heading"><p class="eyebrow">01 / CONTEXTO</p><h2>El proyecto</h2><p>Un escenario empresarial ficticio para aplicar de forma integrada los conocimientos de administración de redes y sistemas.</p></div>
+  <div class="two-column"><div><h3>MCB Informática</h3><p>La empresa se dedica a la comercialización de hardware y software, además de ofrecer servicios de soporte técnico. Para acompañar su actividad necesita gestionar usuarios y equipos, proteger los recursos internos, publicar una web corporativa y disponer de una intranet para el personal.</p><p>El proyecto documenta el diseño y la implementación de un laboratorio virtualizado que combina tecnologías Microsoft y software libre. El objetivo es simular una infraestructura de pequeña empresa que pueda administrarse de forma centralizada y ampliarse en el futuro.</p></div>
+    <div class="objective-panel"><p class="mini-label">OBJETIVOS DEL PROYECTO</p><ul class="tick-list"><li>Centralizar usuarios y equipos con Active Directory.</li><li>Aislar los servicios públicos mediante una DMZ.</li><li>Controlar las comunicaciones con pfSense.</li><li>Desplegar web pública e intranet conectadas a MySQL.</li><li>Aplicar políticas de seguridad con GPO.</li><li>Compartir almacenamiento con redundancia RAID 1.</li></ul></div></div>
+  <div class="technology-grid"><div><b>VirtualBox</b><span>Virtualización</span></div><div><b>pfSense</b><span>Firewall y NAT</span></div><div><b>Windows Server</b><span>AD DS, DNS y GPO</span></div><div><b>Ubuntu Server</b><span>Apache, PHP y MySQL</span></div><div><b>phpMyAdmin</b><span>Gestión de bases de datos</span></div><div><b>Ubuntu Desktop</b><span>Cliente Linux de dominio</span></div></div>
+</section>
+
+<section class="section dark-section" id="arquitectura">
+  <div class="section-heading"><p class="eyebrow">02 / DISEÑO DE RED</p><h2>Arquitectura segmentada</h2><p>La infraestructura se divide en tres zonas. pfSense controla el tráfico entre la red exterior, los equipos internos y los servicios publicados.</p></div>
+  <div class="network-diagram">
+    <div class="zone wan"><small>ZONA EXTERIOR</small><strong>WAN</strong><span>Conectividad a Internet</span></div><div class="connector"></div>
+    <div class="firewall"><small>GATEWAY DE SEGURIDAD</small><strong>pfSense</strong><span>Firewall · NAT · DHCP · Reglas de acceso</span></div>
+    <div class="connector"></div><div class="zone-columns">
+      <div class="zone dmz"><small>ZONA DESMILITARIZADA</small><strong>DMZ</strong><code>10.0.1.0/24</code><div class="device"><b>Ubuntu Server</b><span>Apache · PHP · MySQL · phpMyAdmin</span></div><div class="device"><b>Ubuntu Desktop</b><span>Cliente Linux unido al dominio</span></div></div>
+      <div class="zone lan"><small>RED INTERNA</small><strong>LAN</strong><code>10.0.2.0/24</code><div class="device"><b>Windows Server</b><span>Active Directory · DNS · GPO · almacenamiento</span></div><div class="device"><b>Windows 10</b><span>Cliente de oficina</span></div></div>
+    </div>
+    <p class="diagram-caption">Esquema basado en la arquitectura general y la tabla de direccionamiento del capítulo de diseño de la memoria.</p>
+  </div>
+  <div class="info-callout"><b>Nota de revisión documental:</b> en apartados posteriores de la memoria aparecen direcciones distintas para el controlador de dominio y el servidor web. Por eso este portfolio muestra las subredes de diseño y los roles, pero no presenta como definitivas las IP individuales. Conviene contrastarlas con la configuración del laboratorio antes de reconstruirlo.</div>
+  <div class="three-cards"><article><span>01</span><h3>WAN</h3><p>Interfaz exterior con salida a Internet mediante el adaptador puente de VirtualBox.</p></article><article><span>02</span><h3>DMZ · 10.0.1.0/24</h3><p>Zona aislada para el servidor web y los servicios que deben ofrecerse hacia el exterior.</p></article><article><span>03</span><h3>LAN · 10.0.2.0/24</h3><p>Red interna para los equipos de trabajo y los servicios corporativos.</p></article></div>
+</section>
+
+<section class="section" id="seguridad">
+  <div class="section-heading"><p class="eyebrow">03 / PROTECCIÓN</p><h2>Seguridad por capas</h2><p>La solución combina controles de red, identidad, políticas de equipo y autenticación de la aplicación.</p></div>
+  <div class="security-grid">
+    <article><div class="feature-icon">⇄</div><h3>Firewall y segmentación</h3><p>pfSense dispone de interfaces WAN, LAN y DMZ. La memoria describe NAT para la salida a Internet, DHCP en la LAN y reglas para controlar las comunicaciones autorizadas entre zonas.</p><ul><li>Separación de red interna y zona pública.</li><li>Control de tráfico entre segmentos.</li><li>Redirección de puertos HTTP/HTTPS al servidor web documentada en anexos.</li></ul></article>
+    <article><div class="feature-icon">◎</div><h3>Identidad centralizada</h3><p>Active Directory organiza las cuentas y los equipos dentro del dominio <code>mcb.local</code>, con unidades organizativas separadas por áreas.</p><ul><li>OU Administración.</li><li>OU Facturación.</li><li>OU TI.</li></ul></article>
+    <article><div class="feature-icon">▣</div><h3>Políticas de grupo</h3><p>Las GPO permiten administrar restricciones desde el controlador de dominio y mantener criterios comunes en los clientes Windows.</p><ul><li>Bloqueo del Panel de control.</li><li>Desactivación de CMD.</li><li>Bloqueo de dispositivos USB.</li><li>Mensaje de bienvenida al iniciar sesión.</li></ul></article>
+    <article><div class="feature-icon">⌁</div><h3>Control de acceso web</h3><p>La intranet incorpora autenticación mediante sesión y funciones de gestión de productos. La memoria la plantea como un servicio reservado a la LAN.</p><ul><li>Inicio y cierre de sesión.</li><li>Consulta y búsqueda de productos.</li><li>Alta de nuevos productos.</li></ul></article>
+  </div>
+</section>
+
+<section class="section soft-section" id="sistemas">
+  <div class="section-heading"><p class="eyebrow">04 / ADMINISTRACIÓN</p><h2>Sistemas y servicios</h2><p>Servicios Windows y Linux integrados para cubrir las necesidades de una pequeña organización.</p></div>
+  <div class="system-row"><div class="system-symbol blue">AD</div><div><small>WINDOWS SERVER</small><h3>Active Directory, DNS y GPO</h3><p>Se implementa el dominio <code>mcb.local</code> y se crean las unidades organizativas Administración, Facturación y TI. Se documentan las cuentas <code>admin</code>, <code>administracion1</code> y <code>facturacion1</code>, así como políticas de grupo y recursos compartidos.</p><div class="pills"><span>AD DS</span><span>DNS</span><span>GPO</span><span>SMB</span><span>DFS previsto</span></div></div></div>
+  <div class="system-row"><div class="system-symbol green">$_</div><div><small>UBUNTU SERVER</small><h3>Servidor web y base de datos</h3><p>Ubuntu Server aloja Apache2, PHP y MySQL. phpMyAdmin se utiliza como interfaz gráfica de administración. La aplicación incluye un sitio público y una intranet con acceso autenticado.</p><div class="pills"><span>Apache2</span><span>PHP</span><span>MySQL</span><span>phpMyAdmin</span></div></div></div>
+  <div class="system-row"><div class="system-symbol amber">R1</div><div><small>ALMACENAMIENTO</small><h3>RAID 1 y carpeta compartida</h3><p>La memoria describe dos discos virtuales de 20 GB configurados en espejo mediante Grupos de almacenamiento de Windows Server. Se genera un volumen <code>Z:</code> y una carpeta compartida llamada <code>Recursos</code>, accesible desde Windows y Ubuntu.</p><div class="pills"><span>2 × 20 GB</span><span>Espejo RAID 1</span><span>Volumen Z:</span><span>CIFS / SMB</span></div></div></div>
+  <div class="info-callout"><b>Versión de Windows Server:</b> la memoria no es uniforme en este punto. El resumen menciona Windows Server 2022, mientras que los requisitos, la implementación y los anexos hacen referencia a Windows Server 2012 / 2012 R2. Se deja señalado para verificarlo con la máquina virtual o las evidencias originales.</div>
+</section>
+
+<section class="section" id="web">
+  <div class="section-heading"><p class="eyebrow">05 / DESARROLLO WEB</p><h2>Web pública e intranet</h2><p>Dos áreas diferenciadas: presentación corporativa para visitantes y herramientas de consulta y mantenimiento para el personal.</p></div>
+  <div class="web-layout"><div class="site-preview"><div class="browser-bar"><i></i><i></i><i></i><span>mcb-informatica / web pública</span></div><div class="preview-body"><img src="assets/logo.png" alt="Logotipo de MCB Informática"><h3>Soluciones informáticas integrales</h3><p>Hardware · Software · Soporte técnico</p><span class="preview-button">Conoce nuestros servicios</span></div></div>
+  <div class="web-details"><article><h3>Web pública</h3><p>Presenta la identidad de MCB Informática, su actividad comercial, catálogo general y servicios de soporte técnico.</p></article><article><h3>Intranet privada</h3><p>La aplicación PHP permite iniciar sesión, listar productos, buscar registros, consultar detalles y dar de alta nuevos productos.</p></article><article><h3>Base de datos MySQL</h3><p>La aplicación utiliza PHP para comunicarse con MySQL. Los archivos SQL y el código de la web forman parte del material original recibido.</p></article><div class="data-flow"><span>Navegador</span><b>→</b><span>PHP</span><b>→</b><span>MySQL</span></div></div></div>
+  <div class="warning-callout"><b>Antes de publicar código:</b> el material original incluye ficheros de conexión y ejemplos de autenticación. No se incluyen en este portfolio ni se exponen credenciales. Para desplegar la aplicación original habría que revisar secretos, permisos, consultas SQL, gestión de sesiones y configuración de Apache.</div>
+</section>
+
+<section class="section dark-section" id="pruebas">
+  <div class="section-heading"><p class="eyebrow">06 / VALIDACIÓN</p><h2>Pruebas documentadas</h2><p>La memoria recoge pruebas funcionales realizadas durante el laboratorio. Esta sección resume lo que el documento declara como validado en aquel entorno académico.</p></div>
+  <div class="test-list">
+    <article><span class="test-check">✓</span><div><h3>Autenticación en el dominio</h3><p>Inicio de sesión de cuentas de Administración, Facturación y TI desde clientes Windows 10 y Ubuntu Desktop.</p></div><small>MEMORIA</small></article>
+    <article><span class="test-check">✓</span><div><h3>Aplicación de GPO</h3><p>Comprobación de las restricciones de Panel de control, CMD, USB y mensaje de inicio de sesión.</p></div><small>MEMORIA</small></article>
+    <article><span class="test-check">✓</span><div><h3>Acceso a recursos compartidos</h3><p>Lectura, creación y modificación de archivos desde clientes Windows y Ubuntu mediante SMB/CIFS.</p></div><small>MEMORIA</small></article>
+    <article><span class="test-check">✓</span><div><h3>Continuidad ante caída del controlador</h3><p>La memoria describe la continuidad de sesiones activas y el uso de credenciales cacheadas tras apagar temporalmente el servidor de dominio.</p></div><small>MEMORIA</small></article>
+    <article><span class="test-check">✓</span><div><h3>Web, intranet y base de datos</h3><p>Acceso al sitio público y uso de la intranet para autenticar, buscar, consultar y registrar productos en MySQL.</p></div><small>MEMORIA</small></article>
+    <article><span class="test-check">✓</span><div><h3>Conectividad y resolución DNS</h3><p>El documento incluye pruebas ICMP, análisis de rutas y consultas DNS entre los clientes y los servidores.</p></div><small>MEMORIA</small></article>
+  </div>
+  <div class="info-callout dark-callout"><b>Alcance de estas evidencias:</b> se trata de resultados descritos en la memoria del proyecto, no de pruebas repetidas en la actualidad. Al no disponer por ahora de las máquinas virtuales, la reproducción técnica queda pendiente.</div>
+</section>
+
+<section class="section" id="conclusiones">
+  <div class="section-heading"><p class="eyebrow">07 / RESULTADOS</p><h2>Competencias aplicadas</h2><p>El proyecto reúne tareas habituales de administración de sistemas en una infraestructura integrada.</p></div>
+  <div class="results-grid"><article><span>01</span><h3>Redes</h3><p>Direccionamiento IPv4, segmentación, gateways, NAT y reglas de firewall.</p></article><article><span>02</span><h3>Entorno Windows</h3><p>Dominio, usuarios, OU, directivas de grupo y recursos compartidos.</p></article><article><span>03</span><h3>Entorno Linux</h3><p>Servicios web, bases de datos, integración de dominio y automatización con shell.</p></article><article><span>04</span><h3>Integración web</h3><p>Aplicación PHP conectada a MySQL y separación de áreas públicas y privadas.</p></article></div>
+  <div class="budget-panel"><div><small>PRESUPUESTO ESTIMADO EN LA MEMORIA</small><strong>4.950 €</strong><p>Estimación académica total, incluyendo implementación inicial y mejoras futuras.</p></div><div class="budget-breakdown"><div><span>Implementación inicial</span><b>3.250 €</b><i style="--amount:65.7%"></i></div><div><span>Mejoras futuras</span><b>1.700 €</b><i style="--amount:34.3%"></i></div></div></div>
+</section>
+
+<section class="section soft-section" id="mejoras">
+  <div class="section-heading"><p class="eyebrow">08 / EVOLUCIÓN</p><h2>Posibles ampliaciones</h2><p>La memoria plantea una serie de mejoras para evolucionar la infraestructura inicial.</p></div>
+  <div class="improvement-grid"><article><span>01</span><h3>VPN</h3><p>Acceso remoto cifrado para personal autorizado.</p></article><article><span>02</span><h3>Copias automatizadas</h3><p>Backups programados, verificados y con pruebas de recuperación.</p></article><article><span>03</span><h3>Alta disponibilidad</h3><p>Más redundancia para reducir interrupciones de servicios.</p></article><article><span>04</span><h3>Correo corporativo</h3><p>Incorporar un servicio de correo con controles de seguridad.</p></article></div>
+</section>
+
+<section class="closing"><p class="eyebrow">MCB INFORMÁTICA · PROYECTO ASIR</p><h2>Del diseño<br>a la implementación.</h2><p>Un proyecto académico de integración de redes, sistemas, seguridad y servicios web.</p><a class="button primary" href="#inicio">Volver al inicio ↑</a><div class="credits">Proyecto de Fin de Ciclo · David Acosta y Flavia Bernachea · I.E.S. Juan de la Cierva · Curso 2023/2025</div></section>
+</main>
+<footer><strong>MCB INFORMÁTICA</strong><span>Portfolio técnico · Versión inicial</span></footer>
+<script src="script.js"></script>
+</body></html>
