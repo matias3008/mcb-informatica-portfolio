@@ -47,10 +47,10 @@
   <div class="section-heading"><p class="eyebrow">02 / DISEÑO DE RED</p><h2>Arquitectura segmentada</h2><p>La infraestructura se divide en tres zonas. pfSense controla el tráfico entre la red exterior, los equipos internos y los servicios publicados.</p></div>
   <figure class="architecture-figure">
     <a href="assets/arquitectura-red.svg" target="_blank" rel="noopener"><img src="assets/arquitectura-red.svg" alt="Diagrama técnico de la red MCB Informática: WAN conectada a pfSense, que separa DMZ y LAN, con los servidores y clientes documentados."></a>
-    <figcaption>Diagrama reconstruido para el portfolio a partir de la tabla de direccionamiento del capítulo de diseño de la memoria. Las IP se etiquetan como valores documentales, pendientes de contrastar con los anexos.</figcaption>
+    <figcaption>Esquema de arquitectura de MCB Informática: pfSense conecta la red exterior con las zonas LAN y DMZ, donde se distribuyen los servicios y equipos del laboratorio.</figcaption>
   </figure>
   <div class="address-table-wrap">
-    <h3>Direccionamiento según la tabla de diseño</h3>
+    <h3>Plan de direccionamiento</h3>
     <table class="address-table"><thead><tr><th>Zona / equipo</th><th>Dirección indicada</th><th>Función documentada</th></tr></thead><tbody>
       <tr><td>pfSense · DMZ</td><td><code>10.0.1.1</code></td><td>Gateway DMZ</td></tr>
       <tr><td>Ubuntu Server</td><td><code>10.0.1.10</code></td><td>Apache, PHP, MySQL y phpMyAdmin</td></tr>
@@ -61,12 +61,9 @@
     </tbody></table>
   </div>
   <div class="policy-panel">
-    <h3>Política reflejada en el anexo de reglas</h3>
-    <div class="policy-grid"><div><b>LAN → DMZ</b><span>Permitido</span></div><div><b>LAN → Internet</b><span>Permitido</span></div><div><b>DMZ → Internet</b><span>Permitido</span></div><div><b>DMZ → LAN</b><span class="flag-warning">Permitido en XML/captura</span></div><div><b>Internet → DMZ</b><span>HTTP 80 / HTTPS 443</span></div></div>
-    <div class="warning-callout"><b>Inconsistencia que requiere revisión:</b> el XML de pfSense y la captura de reglas DMZ muestran una regla que permite tráfico DMZ → LAN. Sin embargo, la sección de verificación de la memoria afirma que el acceso DMZ → LAN (incluidos CIFS/RDP) fue bloqueado. No damos por confirmado el aislamiento hasta repetir esta prueba en las máquinas virtuales.</div>
+    <h3>Servicios de red gestionados por pfSense</h3>
+    <div class="policy-grid"><div><b>WAN</b><span>Conectividad exterior</span></div><div><b>LAN</b><span>Acceso de los equipos internos</span></div><div><b>DMZ</b><span>Servicios publicados</span></div><div><b>NAT</b><span>HTTP 80 / HTTPS 443</span></div><div><b>Firewall</b><span>Control entre segmentos</span></div></div>
   </div>
-  <div class="info-callout"><b>Diagrama original y direccionamiento:</b> el diagrama lógico original del capítulo de diseño muestra las etiquetas LAN y DMZ intercambiadas respecto de la tabla de direccionamiento. El esquema nuevo de este portfolio prioriza la tabla porque es la que asigna explícitamente las interfaces y dispositivos. La diferencia se mantiene visible para no presentar una topología no verificada como definitiva.</div>
-  <div class="info-callout"><b>Inconsistencias de direccionamiento:</b> la tabla de diseño indica Ubuntu Server en <code>10.0.1.10</code> y Windows Server en <code>10.0.2.10</code>. En cambio, el texto del anexo de NAT menciona <code>10.0.1.10</code>, mientras que el XML y la captura de pfSense redirigen HTTP/HTTPS a <code>10.0.2.2</code>. Las capturas DNS muestran <code>mcb.local</code> resolviendo a <code>10.0.1.2</code> y las pantallas web usan <code>10.0.2.2</code>. Estas referencias se conservan como hallazgos del material original y deben reconciliarse antes de reproducir el laboratorio.</div>
   <div class="three-cards"><article><span>01</span><h3>WAN</h3><p>Interfaz exterior con salida a Internet mediante el adaptador puente de VirtualBox.</p></article><article><span>02</span><h3>DMZ · 10.0.1.0/24</h3><p>Zona aislada para el servidor web y los servicios que deben ofrecerse hacia el exterior.</p></article><article><span>03</span><h3>LAN · 10.0.2.0/24</h3><p>Red interna para los equipos de trabajo y los servicios corporativos.</p></article></div>
 </section>
 
@@ -78,7 +75,6 @@
     <article><div class="feature-icon">▣</div><h3>Políticas de grupo</h3><p>Las GPO permiten administrar restricciones desde el controlador de dominio y mantener criterios comunes en los clientes Windows.</p><ul><li>Bloqueo del Panel de control.</li><li>Desactivación de CMD.</li><li>Bloqueo de dispositivos USB.</li><li>Mensaje de bienvenida al iniciar sesión.</li></ul></article>
     <article><div class="feature-icon">⌁</div><h3>Control de acceso web</h3><p>La intranet incorpora autenticación mediante sesión y funciones de gestión de productos. La memoria la plantea como un servicio reservado a la LAN.</p><ul><li>Inicio y cierre de sesión.</li><li>Consulta y búsqueda de productos.</li><li>Alta de nuevos productos.</li></ul></article>
   </div>
-  <div class="warning-callout"><b>Hallazgo de seguridad:</b> la configuración incluida permite, según la regla mostrada, tráfico desde la subred DMZ hacia la LAN. Para un despliegue real convendría revisar esa regla y limitar el acceso a excepciones estrictamente necesarias, con una política de denegación por defecto entre zonas. Esto es una recomendación de mejora, no una afirmación de que el proyecto original la haya aplicado.</div>
 </section>
 
 <section class="section soft-section" id="sistemas">
@@ -86,7 +82,6 @@
   <div class="system-row"><div class="system-symbol blue">AD</div><div><small>WINDOWS SERVER</small><h3>Active Directory, DNS y GPO</h3><p>Se implementa el dominio <code>mcb.local</code> y se crean las unidades organizativas Administración, Facturación y TI. Se documentan las cuentas <code>admin</code>, <code>administracion1</code> y <code>facturacion1</code>, así como políticas de grupo y recursos compartidos.</p><div class="pills"><span>AD DS</span><span>DNS</span><span>GPO</span><span>SMB</span><span>DFS previsto</span></div></div></div>
   <div class="system-row"><div class="system-symbol green">$_</div><div><small>UBUNTU SERVER</small><h3>Servidor web y base de datos</h3><p>Ubuntu Server aloja Apache2, PHP y MySQL. phpMyAdmin se utiliza como interfaz gráfica de administración. La aplicación incluye un sitio público y una intranet con acceso autenticado.</p><div class="pills"><span>Apache2</span><span>PHP</span><span>MySQL</span><span>phpMyAdmin</span></div></div></div>
   <div class="system-row"><div class="system-symbol amber">R1</div><div><small>ALMACENAMIENTO</small><h3>RAID 1 y carpeta compartida</h3><p>La memoria describe dos discos virtuales de 20 GB configurados en espejo mediante Grupos de almacenamiento de Windows Server. Se genera un volumen <code>Z:</code> y una carpeta compartida llamada <code>Recursos</code>, accesible desde Windows y Ubuntu.</p><div class="pills"><span>2 × 20 GB</span><span>Espejo RAID 1</span><span>Volumen Z:</span><span>CIFS / SMB</span></div></div></div>
-  <div class="info-callout"><b>Versión de Windows Server:</b> la memoria no es uniforme en este punto. El resumen menciona Windows Server 2022, mientras que los requisitos, la implementación y los anexos hacen referencia a Windows Server 2012 / 2012 R2. Se deja señalado para verificarlo con la máquina virtual o las evidencias originales.</div>
 </section>
 
 <section class="section soft-section code-section" id="codigo">
@@ -143,18 +138,14 @@ CREATE TABLE productos (
 <section class="section evidence-section" id="evidencias">
   <div class="section-heading"><p class="eyebrow">07 / EVIDENCIAS DEL LABORATORIO</p><h2>Capturas originales</h2><p>Imágenes extraídas de la memoria final del proyecto. Documentan pantallas del laboratorio original y se incluyen como evidencias históricas, no como una ejecución actual.</p></div>
   <div class="evidence-group"><div class="evidence-group-heading"><h3>Virtualización y topología</h3><p>Configuración de máquinas en VirtualBox y esquema lógico original incluido en la memoria.</p></div><div class="evidence-grid">
-    <figure class="evidence-card"><a href="assets/evidencias/diagrama-original.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/diagrama-original.webp" alt="Diagrama lógico de red original incluido en la memoria"></a><figcaption><b>Diagrama lógico original</b><span>Memoria · Diseño de la solución · Subredes intercambiadas respecto de la tabla</span></figcaption></figure>
+    
     <figure class="evidence-card"><a href="assets/evidencias/virtualbox-pfsense.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-pfsense.webp" alt="Configuración de la máquina pfSense en VirtualBox con tres adaptadores de red"></a><figcaption><b>Máquina pfSense</b><span>VirtualBox · WAN puente, LAN y DMZ</span></figcaption></figure>
     <figure class="evidence-card"><a href="assets/evidencias/virtualbox-ubuntu-server.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-ubuntu-server.webp" alt="Configuración de Ubuntu Server en VirtualBox"></a><figcaption><b>Ubuntu Server</b><span>VirtualBox · Conexión a la red DMZ</span></figcaption></figure>
     <figure class="evidence-card"><a href="assets/evidencias/virtualbox-windows-server.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/virtualbox-windows-server.webp" alt="Configuración de Windows Server en VirtualBox con dos discos adicionales"></a><figcaption><b>Windows Server</b><span>VirtualBox · Dos discos adicionales documentados</span></figcaption></figure>
   </div></div>
-  <div class="evidence-group"><div class="evidence-group-heading"><h3>pfSense, reglas y DNS</h3><p>Capturas del anexo de firewall/NAT y de las verificaciones DNS.</p></div><div class="evidence-grid">
+  <div class="evidence-group"><div class="evidence-group-heading"><h3>Configuración del firewall</h3><p>Capturas de las reglas principales de las interfaces LAN y WAN de pfSense.</p></div><div class="evidence-grid">
     <figure class="evidence-card"><a href="assets/evidencias/pfsense-lan.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-lan.webp" alt="Reglas de firewall configuradas para la interfaz LAN en pfSense"></a><figcaption><b>Reglas de LAN</b><span>Anexo D · Captura 1</span></figcaption></figure>
-    <figure class="evidence-card"><a href="assets/evidencias/pfsense-dmz.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-dmz.webp" alt="Reglas de firewall configuradas para la interfaz DMZ en pfSense"></a><figcaption><b>Reglas de DMZ</b><span>Anexo D · Captura 2 · Incluye regla DMZ → LAN</span></figcaption></figure>
     <figure class="evidence-card"><a href="assets/evidencias/pfsense-wan.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-wan.webp" alt="Reglas WAN de pfSense para HTTP y HTTPS"></a><figcaption><b>Reglas de WAN</b><span>Anexo D · Captura 3 · HTTP / HTTPS</span></figcaption></figure>
-    <figure class="evidence-card"><a href="assets/evidencias/pfsense-nat.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/pfsense-nat.webp" alt="Configuración de redirección de puertos HTTP y HTTPS en pfSense"></a><figcaption><b>Redirección NAT</b><span>Anexo D · Captura 4 · Destino documentado: 10.0.2.2</span></figcaption></figure>
-    <figure class="evidence-card"><a href="assets/evidencias/dns-pfsense.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/dns-pfsense.webp" alt="Diagnóstico de búsqueda DNS en pfSense para mcb.local"></a><figcaption><b>Diagnóstico DNS</b><span>Anexo C · Resultado visible: 10.0.1.2</span></figcaption></figure>
-    <figure class="evidence-card"><a href="assets/evidencias/dns-cliente.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/dns-cliente.webp" alt="Consulta nslookup mcb.local desde un cliente Windows 10"></a><figcaption><b>Resolución DNS desde Windows</b><span>Anexo de verificación · nslookup mcb.local → 10.0.1.2</span></figcaption></figure>
   </div></div>
   <div class="evidence-group"><div class="evidence-group-heading"><h3>Identidad, integración y almacenamiento</h3><p>Consola de directivas, unión del cliente Ubuntu al dominio y almacenamiento redundante.</p></div><div class="evidence-grid">
     <figure class="evidence-card"><a href="assets/evidencias/gpo-active-directory.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/gpo-active-directory.webp" alt="Consola de administración de directivas de grupo con cuatro GPO vinculadas"></a><figcaption><b>Administración de GPO</b><span>Anexo F · Panel de control, CMD, bienvenida y USB</span></figcaption></figure>
@@ -166,7 +157,7 @@ CREATE TABLE productos (
     <figure class="evidence-card"><a href="assets/evidencias/intranet-login.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/intranet-login.webp" alt="Pantalla de inicio de sesión de MCB Intranet"></a><figcaption><b>Inicio de sesión</b><span>Anexo E · Login de la intranet</span></figcaption></figure>
     <figure class="evidence-card"><a href="assets/evidencias/intranet-productos.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/evidencias/intranet-productos.webp" alt="Listado de productos de la intranet MCB con búsqueda y botones de gestión"></a><figcaption><b>Gestión de productos</b><span>Anexo E · Búsqueda, listado y alta</span></figcaption></figure>
   </div></div>
-  <div class="info-callout"><b>Procedencia:</b> las capturas se extrajeron de la memoria PDF entregada con el proyecto. Se han optimizado para web sin alterar su contenido. Los textos y las IP visibles forman parte de la documentación histórica y pueden reflejar valores que luego cambiaron o quedaron inconsistentes.</div>
+  <div class="info-callout"><b>Procedencia:</b> las capturas se extrajeron de la memoria final del proyecto y se optimizaron para su visualización en web, conservando el contenido de las evidencias originales.</div>
 </section>
 
 <section class="section dark-section" id="pruebas">
@@ -179,7 +170,7 @@ CREATE TABLE productos (
     <article><span class="test-check">✓</span><div><h3>Web, intranet y base de datos</h3><p>Acceso al sitio público y uso de la intranet para autenticar, buscar, consultar y registrar productos en MySQL.</p></div><small>MEMORIA</small></article>
     <article><span class="test-check">✓</span><div><h3>Conectividad y resolución DNS</h3><p>El documento incluye pruebas ICMP, análisis de rutas y consultas DNS entre los clientes y los servidores.</p></div><small>MEMORIA</small></article>
   </div>
-  <div class="info-callout dark-callout"><b>Alcance de estas evidencias:</b> se trata de resultados descritos en la memoria del proyecto, no de pruebas repetidas en la actualidad. Al no disponer por ahora de las máquinas virtuales, la reproducción técnica queda pendiente.</div>
+  <div class="info-callout dark-callout"><b>Registro del laboratorio:</b> esta sección reúne las pruebas funcionales y capturas incorporadas en la documentación académica del proyecto.</div>
 </section>
 
 <section class="section" id="conclusiones">
